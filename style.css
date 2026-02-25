@@ -1,0 +1,1770 @@
+/* 
+    ========================================
+    GUIA COMPLETO DO CSS
+    ========================================
+    
+    CSS (Cascading Style Sheets) é a linguagem usada para estilizar páginas web.
+    Ela controla cores, fontes, layout, espaçamento, animações e muito mais.
+    
+    ESTRUTURA DE UMA REGRA CSS:
+    seletor {
+        propriedade: valor;
+    }
+    
+    MÉTODOS DE SELECIONAR ELEMENTOS:
+    - Por tag: h1, p, div
+    - Por classe: .nome-da-classe (ponto)
+    - Por ID: #nome-do-id (hashtag)
+    - Por atributo: [type="text"]
+    - Combinações: .pai .filho (descendente)
+    
+    UNIDADES DE MEDIDA:
+    - px: pixels (fixo)
+    - rem: raiz do tamanho da fonte (relativo)
+    - em: tamanho da fonte do elemento pai (relativo)
+    - %: percentual (relativo ao elemento pai)
+    - vw/vh: viewport width/height (relativo à tela)
+    
+    MODELO DE CAIXA (BOX MODEL):
+    ┌─────────────────────────────────────┐
+    │            margin (margem)           │
+    │  ┌───────────────────────────────┐  │
+    │  │       border (borda)          │  │
+    │  │  ┌─────────────────────────┐  │  │
+    │  │  │    padding (enchimento) │  │  │
+    │  │  │  ┌───────────────────┐  │  │  │
+    │  │  │  │   conteúdo real   │  │  │  │
+    │  │  │  └───────────────────┘  │  │  │
+    │  │  └─────────────────────────┘  │  │
+    │  └───────────────────────────────┘  │
+    └─────────────────────────────────────┘
+*/
+
+/* 
+    ========================================
+    RESET E CONFIGURAÇÕES GERAIS
+    ========================================
+    
+    O reset CSS remove estilos padrão dos navegadores
+    para ter controle total sobre a aparência.
+*/
+
+* {
+    /* Remove margens e paddings padrão de todos os elementos */
+    margin: 0;
+    padding: 0;
+    
+    /* box-sizing: border-box faz o padding e border 
+       serem incluídos na largura/altura total do elemento */
+    box-sizing: border-box;
+}
+
+html {
+    /* scroll-behavior: smooth cria scroll animado ao clicar nos links */
+    scroll-behavior: smooth;
+    
+    /* Define o tamanho base da fonte (1rem = 16px por padrão) */
+    font-size: 16px;
+}
+
+body {
+    /* Família de fontes: tenta Helvetica Neue, depois Arial, sans serif */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    
+    /* Cor do texto principal */
+    color: #333;
+    
+    /* Altura da linha (espaçamento entre linhas) */
+    line-height: 1.6;
+    
+    /* Cor de fundo da página */
+    background-color: #fff;
+    
+    /* Overflow-x: hidden impede scroll horizontal indesejado */
+    overflow-x: hidden;
+}
+
+/* 
+    ========================================
+    VARIÁVEIS CSS
+    ========================================
+    
+    Variáveis CSS permitem reutilizar valores em todo o código.
+    São definidas com --nome e usadas com var(--nome).
+*/
+
+:root {
+    /* Cores primárias */
+    --primary-color: #2563eb;        /* Azul principal */
+    --primary-dark: #1d4ed8;         /* Azul mais escuro (hover) */
+    --primary-light: #3b82f6;        /* Azul mais claro */
+    
+    /* Cores secundárias */
+    --secondary-color: #10b981;     /* Verde */
+    --secondary-dark: #059669;       /* Verde escuro */
+    
+    /* Cores neutras */
+    --dark: #1f2937;                /* Preto suave */
+    --gray: #6b7280;                /* Cinza */
+    --light-gray: #f3f4f6;          /* Cinza claro */
+    --white: #ffffff;               /* Branco */
+    
+    /* Cores de fundo */
+    --bg-light: #f9fafb;            /* Fundo muito claro */
+    --bg-dark: #111827;             /* Fundo escuro */
+    
+    /* Sombras */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    
+    /* Transições */
+    --transition: all 0.3s ease;
+    
+    /* Bordas arredondadas */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-full: 50%;
+}
+
+/* 
+    ========================================
+    DARK MODE (MODO ESCURO)
+    ========================================
+    
+    Quando a classe 'dark-mode' é adicionada ao body,
+    essas variáveis sobrescrevem as cores do tema claro.
+    O resultado é um tema escuro moderno e confortável.
+*/
+
+/* Variáveis específicas para o modo escuro */
+body.dark-mode {
+    /* Sobrescreve as cores neutras para o modo escuro */
+    --dark: #e5e7eb;                /* Texto principal mais claro */
+    --gray: #9ca3af;                /* Texto secundário mais claro */
+    --light-gray: #374151;          /* Cinza mais escuro */
+    --white: #1f2937;               /* Fundo escuro em vez de branco */
+    
+    /* Sobrescreve as cores de fundo */
+    --bg-light: #111827;            /* Fundo muito escuro */
+    --bg-dark: #0b0f19;             /* Fundo ainda mais escuro */
+    
+    /* Ajusta as sombras para o modo escuro (mais sutis, com luz) */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+}
+
+/* 
+    ========================================
+    BOTÃO DE TOGGLE DO TEMA
+    ========================================
+    
+    Estilos para o botão que alterna entre
+    modo claro e escuro.
+*/
+
+/* Container do botão de toggle */
+.theme-toggle {
+    /* Fundo transparente */
+    background: none;
+    
+    /* Remove borda padrão */
+    border: none;
+    
+    /* Cursor pointer indica que é clicável */
+    cursor: pointer;
+    
+    /* Tamanho do botão */
+    width: 40px;
+    height: 40px;
+    
+    /* Bordas arredondadas (circular) */
+    border-radius: var(--radius-full);
+    
+    /* Cor do ícone */
+    color: var(--dark);
+    
+    /* Tamanho do ícone */
+    font-size: 1.25rem;
+    
+    /* Centralizar ícone */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* Posição relativa para posicionamento dos ícones */
+    position: relative;
+    
+    /* Transição suave */
+    transition: var(--transition);
+    
+    /* Margem esquerda para separar do menu */
+    margin-left: 1rem;
+}
+
+/* Ícones dentro do botão de toggle */
+.theme-toggle i {
+    /* Posição absoluta para sobrepor os ícones */
+    position: absolute;
+    
+    /* Centralizar */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    
+    /* Transição suave */
+    transition: var(--transition);
+}
+
+/* Sol (ícone para modo claro) - visível por padrão */
+.theme-toggle .fa-sun {
+    /* Opacidade 1 (visível) quando em modo claro */
+    opacity: 1;
+    
+    /* Cor dourada/amarela */
+    color: #fbbf24;
+}
+
+/* Lua (ícone para modo escuro) - oculto por padrão */
+.theme-toggle .fa-moon {
+    /* Opacidade 0 (oculto) quando em modo claro */
+    opacity: 0;
+    
+    /* Cor azul clara */
+    color: #60a5fa;
+}
+
+/* Quando o body tem a classe dark-mode */
+body.dark-mode .theme-toggle .fa-sun {
+    /* Sol fica oculto no modo escuro */
+    opacity: 0;
+}
+
+body.dark-mode .theme-toggle .fa-moon {
+    /* Lua fica visível no modo escuro */
+    opacity: 1;
+}
+
+/* Efeito hover no botão */
+.theme-toggle:hover {
+    /* Fundo claro */
+    background-color: var(--light-gray);
+    
+    /* Leve escala */
+    transform: scale(1.1);
+}
+
+/* 
+    ========================================
+    ESTILOS ADICIONAIS PARA DARK MODE
+    ========================================
+    
+    Alguns elementos precisam de estilos específicos
+    que não podem ser resolvidos apenas com variáveis.
+*/
+
+/* Header no modo escuro */
+body.dark-mode .header {
+    /* Fundo mais escuro com opacidade */
+    background-color: rgba(31, 41, 55, 0.95);
+}
+
+/* Menu mobile no modo escuro */
+body.dark-mode .nav-menu {
+    /* Fundo escuro */
+    background-color: var(--bg-dark);
+}
+
+/* Barras do hamburger no modo escuro */
+body.dark-mode .bar {
+    /* Cor clara para as barras */
+    background-color: var(--dark);
+}
+
+/* Hero section no modo escuro - gradiente alternativo */
+body.dark-mode .hero {
+    /* Gradiente mais escuro */
+    background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+}
+
+/* Bordas dos elementos no modo escuro */
+body.dark-mode .image-wrapper {
+    /* Borda escura */
+    border-color: var(--bg-dark);
+}
+
+/* Placeholder dos formulários no modo escuro */
+body.dark-mode .form-group input::placeholder,
+body.dark-mode .form-group textarea::placeholder {
+    /* Cor mais clara para placeholder */
+    color: #6b7280;
+}
+
+/* Links do footer no modo escuro */
+body.dark-mode .footer {
+    /* Fundo ainda mais escuro */
+    background-color: #0b0f19;
+}
+
+/* 
+    ========================================
+    TIPOGRAFIA
+    ========================================
+*/
+
+h1, h2, h3, h4, h5, h6 {
+    /* Peso da fonte (400=normal, 700=negrito) */
+    font-weight: 700;
+    
+    /* Altura da linha menor para títulos */
+    line-height: 1.2;
+    
+    /* Cor dos títulos */
+    color: var(--dark);
+}
+
+h1 {
+    font-size: 3rem;
+}
+
+h2 {
+    font-size: 2.25rem;
+}
+
+h3 {
+    font-size: 1.5rem;
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+a {
+    /* Remove sublinhado dos links */
+    text-decoration: none;
+    
+    /* Herda a cor do elemento pai */
+    color: inherit;
+    
+    /* Transição suave de cores */
+    transition: var(--transition);
+}
+
+ul {
+    /* Remove marcadores da lista */
+    list-style: none;
+}
+
+img {
+    /* Imagens responsivas: não excedem a largura do container */
+    max-width: 100%;
+    
+    /* Altura automática para manter proporção */
+    height: auto;
+    
+    /* Imagens são elementos inline por padrão, isso muda para block */
+    display: block;
+}
+
+/* 
+    ========================================
+    CLASSES UTILITÁRIAS
+    ========================================
+    
+    Classes reutilizáveis para layout e espaçamento.
+*/
+
+.container {
+    /* Largura máxima do conteúdo */
+    max-width: 1200px;
+    
+    /* Centraliza o container horizontalmente */
+    margin: 0 auto;
+    
+    /* Espaçamento lateral */
+    padding: 0 20px;
+}
+
+.section-title {
+    /* Centraliza o texto */
+    text-align: center;
+    
+    /* Margem inferior */
+    margin-bottom: 3rem;
+    
+    /* Tamanho da fonte */
+    font-size: 2.5rem;
+    
+    /* Posição relativa para elementos decorativos */
+    position: relative;
+}
+
+/* 
+    ========================================
+    BOTÕES
+    ========================================
+*/
+
+.btn {
+    /* Elemento inline-block permite ter largura, altura e margins */
+    display: inline-block;
+    
+    /* Preenchimento interno (vertical, horizontal) */
+    padding: 12px 32px;
+    
+    /* Tamanho da fonte */
+    font-size: 1rem;
+    
+    /* Peso da fonte */
+    font-weight: 600;
+    
+    /* Bordas arredondadas */
+    border-radius: var(--radius-md);
+    
+    /* Cursor pointer indica que é clicável */
+    cursor: pointer;
+    
+    /* Transição suave */
+    transition: var(--transition);
+    
+    /* Remove borda padrão */
+    border: none;
+    
+    /* Alinhamento do texto */
+    text-align: center;
+}
+
+.btn-primary {
+    /* Cor de fundo */
+    background-color: var(--primary-color);
+    
+    /* Cor do texto */
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    /* Cor de fundo no hover (mouse em cima) */
+    background-color: var(--primary-dark);
+    
+    /* Sombra no hover */
+    box-shadow: var(--shadow-lg);
+    
+    /* Move o botão ligeramente para cima */
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    /* Fundo transparente */
+    background-color: transparent;
+    
+    /* Borda sólida com cor primária */
+    border: 2px solid var(--primary-color);
+    
+    /* Cor do texto */
+    color: var(--primary-color);
+}
+
+.btn-secondary:hover {
+    /* Fundo com cor primária no hover */
+    background-color: var(--primary-color);
+    
+    /* Texto branco no hover */
+    color: var(--white);
+    
+    /* Sombra */
+    box-shadow: var(--shadow-lg);
+    
+    /* Move para cima */
+    transform: translateY(-2px);
+}
+
+/* 
+    ========================================
+    HEADER / NAVEGAÇÃO
+    ========================================
+*/
+
+.header {
+    /* Posição fixed fixa o header no topo */
+    position: fixed;
+    
+    /* Posição superior */
+    top: 0;
+    
+    /* Largura total */
+    width: 100%;
+    
+    /* Cor de fundo com opacidade (rgba) */
+    background-color: rgba(255, 255, 255, 0.95);
+    
+    /* Sombra inferior */
+    box-shadow: var(--shadow-sm);
+    
+    /* Z-index asegura que fica acima de outros elementos */
+    z-index: 1000;
+    
+    /* Altura do header */
+    height: 70px;
+    
+    /* Conteúdo centralizado verticalmente */
+    display: flex;
+    align-items: center;
+}
+
+.header .container {
+    /* Usar flexbox para alinhar logo e menu */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    /* Largura total do container */
+    width: 100%;
+}
+
+/* Logo */
+.logo {
+    /* Tamanho da fonte */
+    font-size: 1.5rem;
+    
+    /* Peso da fonte */
+    font-weight: 700;
+    
+    /* Cor do texto */
+    color: var(--primary-color);
+}
+
+.logo-text {
+    /* Span é inline por padrão, isso muda para inline-block */
+    display: inline-block;
+}
+
+/* Menu de navegação */
+.nav-menu {
+    /* Ocultar em mobile inicialmente */
+}
+
+.nav-list {
+    /* Flexbox para alinhar itens horizontalmente */
+    display: flex;
+    
+    /* Gap: espaço entre os itens */
+    gap: 2rem;
+}
+
+.nav-link {
+    /* Tamanho da fonte */
+    font-size: 1rem;
+    
+    /* Peso da fonte */
+    font-weight: 500;
+    
+    /* Cor do texto */
+    color: var(--dark);
+    
+    /* Posição relativa para usar ::after */
+    position: relative;
+}
+
+/* 
+    Pseudo-elemento ::after cria um elemento após o conteúdo
+    Usado aqui para criar o efeito de sublinhado animad
+*/
+.nav-link::after {
+    /* Conteúdo vazio (necessário para mostrar o elemento) */
+    content: '';
+    
+    /* Posição absoluta em relação ao link */
+    position: absolute;
+    
+    /* Abaixo do texto */
+    bottom: -4px;
+    
+    /* Esquerda */
+    left: 0;
+    
+    /* Largura inicial (0 = invisível) */
+    width: 0;
+    
+    /* Altura da linha */
+    height: 2px;
+    
+    /* Cor de fundo */
+    background-color: var(--primary-color);
+    
+    /* Transição da largura */
+    transition: width 0.3s ease;
+}
+
+/* Expandir a linha no hover */
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.nav-link:hover {
+    color: var(--primary-color);
+}
+
+/* Botão hamburger (menu mobile) */
+.hamburger {
+    /* Ocultar em desktop */
+    display: none;
+    
+    /* Fundo transparente */
+    background: none;
+    
+    /* Borda none */
+    border: none;
+    
+    /* Cursor pointer */
+    cursor: pointer;
+    
+    /* Padding */
+    padding: 5px;
+}
+
+.bar {
+    /* Display block para ter largura e altura */
+    display: block;
+    
+    /* Largura */
+    width: 25px;
+    
+    /* Altura */
+    height: 3px;
+    
+    /* Cor */
+    background-color: var(--dark);
+    
+    /* Margem entre as barras */
+    margin: 5px 0;
+    
+    /* Transição */
+    transition: var(--transition);
+}
+
+/* 
+    ========================================
+    HERO SECTION
+    ========================================
+*/
+
+.hero {
+    /* Altura mínima = 100% da viewport */
+    min-height: 100vh;
+    
+    /* Padding-top = altura do header (70px) para não sobrepor */
+    padding-top: 70px;
+    
+    /* Fundo com gradiente */
+    background: linear-gradient(135deg, #f9fafb 0%, #e5e7eb 100%);
+    
+    /* Centralizar conteúdo verticalmente */
+    display: flex;
+    align-items: center;
+}
+
+.hero .container {
+    /* Grid para dividir conteúdo e imagem */
+    display: grid;
+    
+    /* Duas colunas de tamanho igual */
+    grid-template-columns: 1fr 1fr;
+    
+    /* Alinhamento vertical */
+    align-items: center;
+    
+    /* Gap entre colunas */
+    gap: 4rem;
+    
+    /* Margem superior para compensar o header fixo */
+    padding-top: 2rem;
+}
+
+.hero-content {
+    /* Ordem 1 (aparece primeiro em mobile) */
+    order: 1;
+}
+
+.hero-subtitle {
+    /* Tamanho da fonte */
+    font-size: 1.25rem;
+    
+    /* Cor cinza */
+    color: var(--gray);
+    
+    /* Margem inferior */
+    margin-bottom: 0.5rem;
+}
+
+.hero-title {
+    /* Tamanho grande */
+    font-size: 3.5rem;
+    
+    /* Margem inferior */
+    margin-bottom: 0.5rem;
+}
+
+.name {
+    /* Cor primária */
+    color: var(--primary-color);
+}
+
+.hero-description {
+    /* Tamanho da fonte */
+    font-size: 1.5rem;
+    
+    /* Peso médio */
+    font-weight: 500;
+    
+    /* Cor */
+    color: var(--dark);
+    
+    /* Margem inferior */
+    margin-bottom: 1rem;
+}
+
+.hero-text {
+    /* Tamanho da fonte */
+    font-size: 1.125rem;
+    
+    /* Cor cinza */
+    color: var(--gray);
+    
+    /* Margem inferior */
+    margin-bottom: 2rem;
+    
+    /* Largura máxima do texto */
+    max-width: 500px;
+}
+
+.hero-buttons {
+    /* Flexbox para alinhar botões */
+    display: flex;
+    
+    /* Gap entre botões */
+    gap: 1rem;
+    
+    /* Margem inferior */
+    margin-bottom: 2rem;
+}
+
+/* Redes sociais */
+.social-links {
+    /* Flexbox */
+    display: flex;
+    
+    /* Gap entre ícones */
+    gap: 1rem;
+}
+
+.social-link {
+    /* Tamanho do ícone */
+    font-size: 1.5rem;
+    
+    /* Cor cinza */
+    color: var(--gray);
+    
+    /* Largura e altura (quadrado) */
+    width: 45px;
+    
+    /* Altura */
+    height: 45px;
+    
+    /* Bordas arredondadas (circular) */
+    border-radius: var(--radius-full);
+    
+    /* Fundo claro */
+    background-color: var(--white);
+    
+    /* Centralizar ícone */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* Sombra */
+    box-shadow: var(--shadow-sm);
+    
+    /* Transição */
+    transition: var(--transition);
+}
+
+.social-link:hover {
+    /* Cor primária no hover */
+    color: var(--primary-color);
+    
+    /* Sombra maior no hover */
+    box-shadow: var(--shadow-md);
+    
+    /* Transformação */
+    transform: translateY(-3px);
+}
+
+/* Imagem Hero */
+.hero-image {
+    /* Ordem 2 (aparece depois em mobile) */
+    order: 2;
+    
+    /* Centralizar */
+    display: flex;
+    justify-content: center;
+}
+
+.image-wrapper {
+    /* Largura */
+    width: 350px;
+    
+    /* Altura */
+    height: 350px;
+    
+    /* Overflow hidden para criar formato circular */
+    overflow: hidden;
+    
+    /* Bordas arredondadas */
+    border-radius: var(--radius-full);
+    
+    /* Sombra */
+    box-shadow: var(--shadow-lg);
+    
+    /* Borda */
+    border: 5px solid var(--white);
+    
+    /* Posição relativa para elementos internos */
+    position: relative;
+    
+    /* Animação de flutuação */
+    animation: float 3s ease-in-out infinite;
+}
+
+/* 
+    Keyframes definem uma animação
+    from = estado inicial
+    to = estado final
+*/
+@keyframes float {
+    0%, 100% {
+        /* Posição original */
+        transform: translateY(0);
+    }
+    50% {
+        /* Move para cima */
+        transform: translateY(-20px);
+    }
+}
+
+.profile-photo {
+    /* Largura e altura 100% do container */
+    width: 100%;
+    height: 100%;
+    
+    /* Object-fit: cover mantém a proporção e preenche o espaço */
+    object-fit: cover;
+}
+
+/* 
+    ========================================
+    ABOUT SECTION
+    ========================================
+*/
+
+.about {
+    /* Padding vertical */
+    padding: 100px 0;
+    
+    /* Fundo branco */
+    background-color: var(--white);
+}
+
+.about-content {
+    /* Grid de duas colunas */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+}
+
+.about-text h3 {
+    /* Tamanho */
+    font-size: 1.75rem;
+    
+    /* Margem inferior */
+    margin-bottom: 1.5rem;
+}
+
+.about-text p {
+    /* Cor cinza */
+    color: var(--gray);
+    
+    /* Margem inferior */
+    margin-bottom: 1rem;
+}
+
+.about-info {
+    /* Display grid para criar colunas */
+    display: grid;
+    
+    /* Gap entre itens */
+    gap: 1.5rem;
+}
+
+.info-item {
+    /* Flexbox para alinhar ícone e texto */
+    display: flex;
+    
+    /* Gap entre ícone e texto */
+    gap: 1rem;
+    
+    /* Alinhamento */
+    align-items: flex-start;
+    
+    /* Padding */
+    padding: 1.5rem;
+    
+    /* Fundo */
+    background-color: var(--bg-light);
+    
+    /* Bordas arredondadas */
+    border-radius: var(--radius-md);
+    
+    /* Sombra suave */
+    box-shadow: var(--shadow-sm);
+}
+
+.info-item i {
+    /* Tamanho do ícone */
+    font-size: 1.5rem;
+    
+    /* Cor primária */
+    color: var(--primary-color);
+    
+    /* Margem superior para alinhar com texto */
+    margin-top: 5px;
+}
+
+.info-item h4 {
+    /* Tamanho */
+    font-size: 1rem;
+    
+    /* Margem inferior */
+    margin-bottom: 0.25rem;
+}
+
+.info-item p {
+    /* Tamanho */
+    font-size: 0.9rem;
+    
+    /* Cor cinza */
+    color: var(--gray);
+    
+    /* Margem */
+    margin: 0;
+}
+
+/* 
+    ========================================
+    SKILLS SECTION
+    ========================================
+*/
+
+.skills {
+    /* Padding */
+    padding: 100px 0;
+    
+    /* Fundo claro */
+    background-color: var(--bg-light);
+}
+
+.skills-grid {
+    /* Grid com colunas automáticas */
+    display: grid;
+    
+    /* fit-content: cria colunas que se ajustam ao conteúdo */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    
+    /* Gap */
+    gap: 2rem;
+}
+
+.skill-card {
+    /* Fundo branco */
+    background-color: var(--white);
+    
+    /* Padding */
+    padding: 2rem;
+    
+    /* Bordas arredondadas */
+    border-radius: var(--radius-lg);
+    
+    /* Sombra */
+    box-shadow: var(--shadow-sm);
+    
+    /* Transição */
+    transition: var(--transition);
+}
+
+.skill-card:hover {
+    /* Sombra maior no hover */
+    box-shadow: var(--shadow-lg);
+    
+    /* Move para cima */
+    transform: translateY(-5px);
+}
+
+.skill-icon {
+    /* Tamanho */
+    font-size: 3rem;
+    
+    /* Cor */
+    color: var(--primary-color);
+    
+    /* Margem inferior */
+    margin-bottom: 1rem;
+}
+
+.skill-name {
+    /* Tamanho */
+    font-size: 1.25rem;
+    
+    /* Margem inferior */
+    margin-bottom: 0.5rem;
+}
+
+.skill-description {
+    /* Tamanho */
+    font-size: 0.9rem;
+    
+    /* Cor cinza */
+    color: var(--gray);
+    
+    /* Margem inferior */
+    margin-bottom: 1rem;
+}
+
+/* Barra de progresso */
+.skill-bar {
+    /* Altura */
+    height: 8px;
+    
+    /* Fundo cinza claro */
+    background-color: var(--light-gray);
+    
+    /* Bordas arredondadas */
+    border-radius: var(--radius-full);
+    
+    /* Overflow hidden */
+    overflow: hidden;
+    
+    /* Margem inferior */
+    margin-bottom: 0.5rem;
+}
+
+.skill-progress {
+    /* Altura 100% */
+    height: 100%;
+    
+    /* Cor de fundo (gradiente) */
+    background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+    
+    /* Largura inicial (animada via JS) */
+    width: 0;
+    
+    /* Bordas arredondadas */
+    border-radius: var(--radius-full);
+    
+    /* Transição da largura */
+    transition: width 1s ease;
+}
+
+.skill-percentage {
+    /* Tamanho pequeno */
+    font-size: 0.85rem;
+    
+    /* Peso */
+    font-weight: 600;
+    
+    /* Cor */
+    color: var(--primary-color);
+}
+
+/* 
+    ========================================
+    PROJECTS SECTION
+    ========================================
+*/
+
+.projects {
+    /* Padding */
+    padding: 100px 0;
+    
+    /* Fundo branco */
+    background-color: var(--white);
+}
+
+.projects-grid {
+    /* Grid com 2 colunas */
+    display: grid;
+    
+    /* 2 colunas de tamanho igual */
+    grid-template-columns: repeat(2, 1fr);
+    
+    /* Gap */
+    gap: 2rem;
+    
+    /* Centralizar os itens */
+    justify-content: center;
+}
+
+.project-card {
+    /* Fundo branco */
+    background-color: var(--white);
+    
+    /* Bordas arredondadas */
+    border-radius: var(--radius-lg);
+    
+    /* Overflow hidden para imagem */
+    overflow: hidden;
+    
+    /* Sombra */
+    box-shadow: var(--shadow-sm);
+    
+    /* Transição */
+    transition: var(--transition);
+}
+
+.project-card:hover {
+    /* Sombra maior */
+    box-shadow: var(--shadow-lg);
+    
+    /* Move para cima */
+    transform: translateY(-10px);
+}
+
+.project-image {
+    /* Altura fixa */
+    height: 200px;
+    
+    /* Overflow hidden */
+    overflow: hidden;
+}
+
+.project-image img {
+    /* Largura e altura 100% */
+    width: 100%;
+    height: 100%;
+    
+    /* Object-fit cover para preencher */
+    object-fit: cover;
+    
+    /* Transição */
+    transition: transform 0.5s ease;
+}
+
+/* Zoom na imagem no hover do card */
+.project-card:hover .project-image img {
+    /* Scale: aumenta 10% */
+    transform: scale(1.1);
+}
+
+.project-content {
+    /* Padding */
+    padding: 1.5rem;
+}
+
+.project-title {
+    /* Tamanho */
+    font-size: 1.25rem;
+    
+    /* Margem inferior */
+    margin-bottom: 0.75rem;
+}
+
+.project-description {
+    /* Tamanho */
+    font-size: 0.9rem;
+    
+    /* Cor cinza */
+    color: var(--gray);
+    
+    /* Margem inferior */
+    margin-bottom: 1rem;
+}
+
+/* Tags de tecnologias */
+.project-tags {
+    /* Flexbox */
+    display: flex;
+    
+    /* Wrap permite quebra de linha */
+    flex-wrap: wrap;
+    
+    /* Gap */
+    gap: 0.5rem;
+    
+    /* Margem inferior */
+    margin-bottom: 1rem;
+}
+
+.tag {
+    /* Padding */
+    padding: 4px 12px;
+    
+    /* Tamanho pequeno */
+    font-size: 0.75rem;
+    
+    /* Peso */
+    font-weight: 600;
+    
+    /* Cor do texto */
+    color: var(--primary-color);
+    
+    /* Fundo */
+    background-color: rgba(37, 99, 235, 0.1);
+    
+    /* Bordas arredondadas */
+    border-radius: var(--radius-full);
+}
+
+.project-links {
+    /* Flexbox */
+    display: flex;
+    
+    /* Gap */
+    gap: 1rem;
+}
+
+.project-link {
+    /* Flexbox */
+    display: inline-flex;
+    
+    /* Alinhamento */
+    align-items: center;
+    
+    /* Gap */
+    gap: 0.5rem;
+    
+    /* Tamanho */
+    font-size: 0.9rem;
+    
+    /* Peso */
+    font-weight: 500;
+    
+    /* Cor */
+    color: var(--gray);
+    
+    /* Transição */
+    transition: var(--transition);
+}
+
+.project-link:hover {
+    /* Cor primária */
+    color: var(--primary-color);
+}
+
+/* 
+    ========================================
+    CONTACT SECTION
+    ========================================
+*/
+
+.contact {
+    /* Padding */
+    padding: 100px 0;
+    
+    /* Fundo claro */
+    background-color: var(--bg-light);
+}
+
+.contact-content {
+    /* Grid de duas colunas */
+    display: grid;
+    
+    /* Colunas: 1fr para cada lado */
+    grid-template-columns: 1fr 1fr;
+    
+    /* Gap */
+    gap: 4rem;
+}
+
+.contact-info h3 {
+    /* Tamanho */
+    font-size: 1.75rem;
+    
+    /* Margem inferior */
+    margin-bottom: 1rem;
+}
+
+.contact-info > p {
+    /* Cor cinza */
+    color: var(--gray);
+    
+    /* Margem inferior */
+    margin-bottom: 2rem;
+}
+
+.contact-items {
+    /* Display grid */
+    display: grid;
+    
+    /* Gap */
+    gap: 1.5rem;
+    
+    /* Margem inferior */
+    margin-bottom: 2rem;
+}
+
+.contact-item {
+    /* Flexbox */
+    display: flex;
+    
+    /* Gap */
+    gap: 1rem;
+    
+    /* Alinhamento */
+    align-items: center;
+}
+
+.contact-item i {
+    /* Tamanho */
+    font-size: 1.5rem;
+    
+    /* Cor primária */
+    color: var(--primary-color);
+    
+    /* Largura mínima para alinhar */
+    min-width: 40px;
+    
+    /* Altura e largura */
+    height: 40px;
+    
+    /* Fundo */
+    background-color: rgba(37, 99, 235, 0.1);
+    
+    /* Bordas arredondadas */
+    border-radius: var(--radius-full);
+    
+    /* Centralizar ícone */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-item h4 {
+    /* Tamanho */
+    font-size: 1rem;
+    
+    /* Margem inferior */
+    margin-bottom: 0.25rem;
+}
+
+.contact-item a,
+.contact-item p {
+    /* Tamanho */
+    font-size: 0.9rem;
+    
+    /* Cor cinza */
+    color: var(--gray);
+    
+    /* Margem */
+    margin: 0;
+}
+
+.contact-item a:hover {
+    /* Cor primária */
+    color: var(--primary-color);
+}
+
+.contact-social {
+    /* Flexbox */
+    display: flex;
+    
+    /* Gap */
+    gap: 1rem;
+}
+
+/* Formulário */
+.contact-form {
+    /* Fundo branco */
+    background-color: var(--white);
+    
+    /* Padding */
+    padding: 2rem;
+    
+    /* Bordas arredondadas */
+    border-radius: var(--radius-lg);
+    
+    /* Sombra */
+    box-shadow: var(--shadow-sm);
+}
+
+.form-group {
+    /* Margem inferior */
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    /* Display block para ocupar linha inteira */
+    display: block;
+    
+    /* Tamanho */
+    font-size: 0.9rem;
+    
+    /* Peso */
+    font-weight: 600;
+    
+    /* Margem inferior */
+    margin-bottom: 0.5rem;
+    
+    /* Cor */
+    color: var(--dark);
+}
+
+.form-group input,
+.form-group textarea {
+    /* Largura 100% */
+    width: 100%;
+    
+    /* Padding */
+    padding: 12px 16px;
+    
+    /* Tamanho da fonte */
+    font-size: 1rem;
+    
+    /* Fonte */
+    font-family: inherit;
+    
+    /* Cor do texto */
+    color: var(--dark);
+    
+    /* Fundo */
+    background-color: var(--bg-light);
+    
+    /* Borda */
+    border: 2px solid transparent;
+    
+    /* Bordas arredondadas */
+    border-radius: var(--radius-md);
+    
+    /* Transição */
+    transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    /* Remove outline padrão */
+    outline: none;
+    
+    /* Borda primária */
+    border-color: var(--primary-color);
+    
+    /* Fundo branco */
+    background-color: var(--white);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    /* Cor do placeholder */
+    color: #9ca3af;
+}
+
+.form-group textarea {
+    /* Permite redimensionar apenas verticalmente */
+    resize: vertical;
+    
+    /* Altura mínima */
+    min-height: 120px;
+}
+
+/* 
+    ========================================
+    FOOTER
+    ========================================
+*/
+
+.footer {
+    /* Padding */
+    padding: 2rem 0;
+    
+    /* Fundo escuro */
+    background-color: var(--bg-dark);
+    
+    /* Cor do texto */
+    color: #9ca3af;
+}
+
+.footer-content {
+    /* Flexbox */
+    display: flex;
+    
+    /* Espaço entre conteúdo e links */
+    justify-content: space-between;
+    
+    /* Alinhamento vertical */
+    align-items: center;
+    
+    /* Quebra de linha em mobile */
+    flex-wrap: wrap;
+    
+    /* Gap */
+    gap: 1rem;
+}
+
+.footer-text {
+    /* Margem */
+    margin: 0;
+    
+    /* Tamanho */
+    font-size: 0.9rem;
+}
+
+.footer-links {
+    /* Flexbox */
+    display: flex;
+    
+    /* Gap */
+    gap: 1.5rem;
+}
+
+.footer-links a {
+    /* Tamanho */
+    font-size: 0.9rem;
+    
+    /* Cor */
+    color: #9ca3af;
+}
+
+.footer-links a:hover {
+    /* Cor branca */
+    color: var(--white);
+}
+
+/* 
+    ========================================
+    RESPONSIVIDADE (MEDIA QUERIES)
+    ========================================
+    
+    Media queries aplicam estilos apenas quando
+    condições específicas são verdadeiras.
+    
+    Tipos de mídia:
+    - screen: telas
+    - print: impressão
+    - speech: leitores de tela
+    
+    Breakpoints comuns:
+    - 576px: mobile landscape
+    - 768px: tablet
+    - 992px: desktop
+    - 1200px: desktop grande
+*/
+
+/* Tablet e menores (max-width: 992px) */
+@media (max-width: 992px) {
+    /* Reduz tamanho dos títulos */
+    h1 {
+        font-size: 2.5rem;
+    }
+    
+    h2 {
+        font-size: 2rem;
+    }
+    
+    /* Hero em coluna única */
+    .hero .container {
+        /* Grid de uma coluna */
+        grid-template-columns: 1fr;
+        
+        /* Gap menor */
+        gap: 3rem;
+        
+        /* Centralizar texto */
+        text-align: center;
+    }
+    
+    /* Reescrever ordem: conteúdo primeiro */
+    .hero-content {
+        order: 2;
+    }
+    
+    .hero-image {
+        order: 1;
+    }
+    
+    /* Centralizar botões */
+    .hero-buttons {
+        justify-content: center;
+    }
+    
+    /* Centralizar social links */
+    .social-links {
+        justify-content: center;
+    }
+    
+    /* Imagem menor em tablet */
+    .image-wrapper {
+        width: 280px;
+        height: 280px;
+    }
+    
+    /* About em uma coluna */
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    /* Contact em uma coluna */
+    .contact-content {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+}
+
+/* Mobile (max-width: 768px) */
+@media (max-width: 768px) {
+    /* Header */
+    .hamburger {
+        /* Mostrar botão hamburger em mobile */
+        display: block;
+        
+        /* Z-index acima do menu */
+        z-index: 1001;
+    }
+    
+    /* Menu mobile */
+    .nav-menu {
+        /* Posição fixa */
+        position: fixed;
+        
+        /* Topo e esquerda */
+        top: 0;
+        left: 0;
+        
+        /* Largura e altura total */
+        width: 100%;
+        height: 100vh;
+        
+        /* Fundo branco */
+        background-color: var(--white);
+        
+        /* Flexbox para centralizar */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        
+        /* Ocultar inicialmente (translate Y) */
+        transform: translateY(-100%);
+        
+        /* Transição suave */
+        transition: transform 0.3s ease;
+        
+        /* Z-index */
+        z-index: 1000;
+    }
+    
+    /* Classe active adicionada pelo JavaScript */
+    .nav-menu.active {
+        /* Mostrar menu */
+        transform: translateY(0);
+    }
+    
+    .nav-list {
+        /* Orientação vertical */
+        flex-direction: column;
+        
+        /* Alinhamento central */
+        text-align: center;
+        
+        /* Gap maior */
+        gap: 2rem;
+    }
+    
+    .nav-link {
+        /* Tamanho maior */
+        font-size: 1.5rem;
+    }
+    
+    /* Animação do hamburger quando ativo */
+    .hamburger.active .bar:nth-child(1) {
+        /* Rotacionar primeira barra */
+        transform: rotate(45deg) translate(5px, 6px);
+    }
+    
+    .hamburger.active .bar:nth-child(2) {
+        /* Opacidade 0 */
+        opacity: 0;
+    }
+    
+    .hamburger.active .bar:nth-child(3) {
+        /* Rotacionar terceira barra */
+        transform: rotate(-45deg) translate(5px, -6px);
+    }
+    
+    /* Título menor */
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    /* Descrição menor */
+    .hero-description {
+        font-size: 1.25rem;
+    }
+    
+    /* Botões em coluna */
+    .hero-buttons {
+        flex-direction: column;
+    }
+    
+    /* Footer em coluna */
+    .footer-content {
+        flex-direction: column;
+        
+        /* Alinhamento central */
+        text-align: center;
+    }
+}
+
+/* Mobile pequeno (max-width: 480px) */
+@media (max-width: 480px) {
+    /* Tamanho base menor */
+    html {
+        font-size: 14px;
+    }
+    
+    /* Container com menos padding */
+    .container {
+        padding: 0 15px;
+    }
+    
+    /* Reduz paddings das seções */
+    .about,
+    .skills,
+    .projects,
+    .contact {
+        padding: 60px 0;
+    }
+    
+    /* Grid de habilidades em uma coluna */
+    .skills-grid,
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Cards ocupam toda largura */
+    .skill-card,
+    .project-card {
+        margin: 0;
+    }
+    
+    /* Logo HVR ainda menor em mobile pequeno */
+    .logo-hvr {
+        width: 180px;
+        height: 180px;
+    }
+    
+    .logo-letter {
+        width: 45px;
+        height: 45px;
+        font-size: 1.5rem;
+    }
+}
